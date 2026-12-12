@@ -1,0 +1,108 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run game",
+      "detail": "Build (if needed) and start OPERATION: CAMPUS STRIKE via run.bat",
+      "type": "process",
+      "command": "${env:SystemRoot}\\System32\\cmd.exe",
+      "args": [
+        "/c",
+        "call",
+        "${workspaceFolder}\\run.bat"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": "$gcc",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "CMake: Configure (Release, Ninja)",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "-S",
+        "${workspaceFolder}",
+        "-B",
+        "${workspaceFolder}/build",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "C:\\msys64\\ucrt64\\bin;C:\\dev\\Git\\cmd;${env:PATH}"
+        }
+      },
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "CMake: Build (campus_strike)",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "${workspaceFolder}/build",
+        "--target",
+        "campus_strike"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "C:\\msys64\\ucrt64\\bin;C:\\dev\\Git\\cmd;${env:PATH}"
+        }
+      },
+      "dependsOn": "CMake: Configure (Release, Ninja)",
+      "problemMatcher": "$gcc",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "CMake: Build (all)",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "${workspaceFolder}/build"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "C:\\msys64\\ucrt64\\bin;C:\\dev\\Git\\cmd;${env:PATH}"
+        }
+      },
+      "dependsOn": "CMake: Configure (Release, Ninja)",
+      "problemMatcher": "$gcc",
+      "group": "build"
+    },
+    {
+      "label": "CTest: Run all tests",
+      "type": "shell",
+      "command": "ctest",
+      "args": [
+        "--test-dir",
+        "${workspaceFolder}/build",
+        "--output-on-failure"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "C:\\msys64\\ucrt64\\bin;C:\\dev\\Git\\cmd;${env:PATH}"
+        }
+      },
+      "dependsOn": "CMake: Build (all)",
+      "problemMatcher": [],
+      "group": "test"
+    }
+  ]
+}

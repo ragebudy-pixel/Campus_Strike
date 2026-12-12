@@ -1,0 +1,16 @@
+{
+  // Code Runner's Run button (top right of the editor, or Ctrl+Alt+N) builds and
+  // starts the whole game through run.bat instead of compiling the open file alone.
+  "code-runner.executorMap": {
+    "c": "\"$workspaceRoot\\run.bat\"",
+    "cpp": "\"$workspaceRoot\\run.bat\""
+  },
+  "code-runner.executorMapByFileExtension": {
+    ".h": "\"$workspaceRoot\\run.bat\"",
+    ".txt": "\"$workspaceRoot\\run.bat\""
+  },
+  "code-runner.runInTerminal": false,
+  "code-runner.saveAllFilesBeforeRun": true,
+  "code-runner.clearPreviousOutput": true,
+  "code-runner.showExecutionMessage": true
+}
